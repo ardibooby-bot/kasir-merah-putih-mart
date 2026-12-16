@@ -75,3 +75,23 @@ def simpan_stok(stok: dict, nama_file: str) -> bool:
     except OSError as e:
         print(f"Error: {e}")
         return False
+
+
+
+# Prompt: "Buat fungsi Python menampilkan tabel stok: Kode, Nama, Harga, Stok."
+def tampilkan_stok(stok: dict) -> None:
+    """Mencetak tabel stok dengan kolom Kode, Nama, Harga, Stok.
+
+    Kontrak:
+        Parameter   : stok (dict) - seperti hasil baca_stok.
+        Return      : None (hanya mencetak ke layar).
+        Prasyarat   : stok berupa dict.
+        Kasus batas : stok kosong -> mencetak "Stok kosong."
+    """
+    if not stok:
+        print("Stok kosong.")
+        return
+    print(f"\n{'Kode':<6}{'Nama':<18}{'Harga':<9}{'Stok'}")
+    print("-" * 40)
+    for k, v in stok.items():
+        print(f"{k:<6}{v['nama']:<18}{v['harga']:<9}{v['stok']}")
