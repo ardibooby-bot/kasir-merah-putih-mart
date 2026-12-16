@@ -49,3 +49,29 @@ def baca_stok(nama_file: str) -> dict | None:
             continue
         stok[kode] = {'nama': nama, 'harga': harga, 'stok': jumlah}
     return stok
+
+
+
+# Prompt awal: "Buat fungsi Python menyimpan dictionary stok ke file teks, return bool."
+# Prompt revisi: "Perbaiki simpan_stok: koma pada nama barang diganti spasi agar berkas tidak rusak, tangkap OSError saja. Tambahkan docstring dan kontrak."
+def simpan_stok(stok: dict, nama_file: str) -> bool:
+    """Menyimpan dictionary stok ke berkas teks berformat kode,nama,harga,stok.
+
+    Kontrak:
+        Parameter   : stok (dict) - struktur seperti hasil baca_stok;
+                      nama_file (str) - path berkas tujuan.
+        Return      : True jika berhasil menulis, False jika gagal.
+        Prasyarat   : setiap nilai stok memiliki kunci nama, harga, stok.
+        Kasus batas : stok kosong tetap menulis baris judul saja; koma pada
+                      nama diganti spasi; folder tujuan tidak ada -> False.
+    """
+    try:
+        with open(nama_file, 'w', encoding='utf-8') as f:
+            f.write("# kode,nama,harga,stok\n")
+            for k, v in stok.items():
+                nama = v['nama'].replace(',', ' ')
+                f.write(f"{k},{nama},{v['harga']},{v['stok']}\n")
+        return True
+    except OSError as e:
+        print(f"Error: {e}")
+        return False
