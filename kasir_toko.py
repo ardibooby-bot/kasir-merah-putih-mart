@@ -50,3 +50,20 @@ def tampilkan_stok(stok: dict) -> None:
     print("-" * 40)
     for k, v in stok.items():
         print(f"{k:<6}{v['nama']:<18}{v['harga']:<9}{v['stok']}")
+
+
+
+# Prompt: "Buat fungsi Python hitung diskon: 10% jika total>=100000, 5% jika>=50000, else 0%. Return (diskon, persen)."
+def hitung_diskon(total: int) -> tuple[int, int]:
+    """Menghitung diskon berdasarkan total belanja.
+
+    Kontrak:
+        Parameter   : total (int) - total belanja sebelum diskon (rupiah).
+        Return      : (diskon, persen); diskon dibulatkan ke bawah.
+        Prasyarat   : total berupa bilangan bulat.
+        Kasus batas : total >= 100000 -> 10%; total >= 50000 -> 5%;
+                      selain itu 0% (termasuk total 0). Nilai pas 50000
+                      dan 100000 sudah masuk tingkat diskon.
+    """
+    persen = 10 if total >= 100000 else (5 if total >= 50000 else 0)
+    return int(total * persen / 100), persen
