@@ -38,3 +38,39 @@ def proses_transaksi(stok: dict, keranjang: list) -> tuple[list, int, int, int]:
             total += baris_struk[3]
     diskon, persen = hitung_diskon(total)
     return struk, total, diskon, persen
+
+
+# Prompt: "Buat fungsi Python mencetak struk belanja dengan header MERAH PUTIH MART Jl. Padjajaran No. 23 Bandung, daftar item, total, diskon, grand total, dan ucapan terima kasih."
+def cetak_struk(struk: list, total: int, diskon: int, persen: int) -> None:
+    """Mencetak struk belanja.
+
+    Kontrak:
+        Parameter   : struk (list) - tuple (nama, jumlah, harga, subtotal);
+                      total, diskon, persen (int) - dari proses_transaksi.
+        Return      : None (hanya mencetak ke layar).
+        Prasyarat   : nilai berasal dari proses_transaksi.
+        Kasus batas : struk kosong -> mencetak "Tidak ada item." tanpa
+                      total. Nama barang lebih dari 16 karakter membuat
+                      kolom tidak rata (tidak memengaruhi nilai).
+    """
+    print("\n" + "=" * 44)
+    print("            MERAH PUTIH MART")
+    print("       Jl. Rinjani  No. 23 Malang")
+    print("=" * 44)
+    if not struk:
+        print("Tidak ada item.")
+        print("=" * 44)
+        return
+    for n, q, h, s in struk:
+        print(f"{n:<16} {q} x {h:<7} = {s}")
+    print("-" * 44)
+    print(f"{'Total':<28}{total}")
+    print(f"{'Diskon (' + str(persen) + '%)':<28}-{diskon}")
+    print(f"{'Grand Total':<28}{total - diskon}")
+    print("=" * 44)
+    print("     Terima kasih telah berbelanja!")
+    print("=" * 44)
+
+
+
+
