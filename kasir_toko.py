@@ -73,4 +73,70 @@ def cetak_struk(struk: list, total: int, diskon: int, persen: int) -> None:
 
 
 
+# Prompt awal: "Buat menu interaktif kasir: tampilkan stok, transaksi, simpan, keluar. Tangani input tidak valid."
+# Prompt revisi: "Perbaiki menu: berkas stok kosong tetap boleh dibuka (hanya gagal baca yang menghentikan program), tolak jumlah <= 0 saat input. Tambahkan docstring dan kontrak."
+def menu() -> None:
+    """Menjalankan menu interaktif kasir: stok, transaksi, simpan, keluar.
+
+    Kontrak:
+        Parameter   : tidak ada (membaca masukan dari keyboard).
+        Return      : None.
+        Prasyarat   : berkas stok dapat dibaca (format lihat baca_stok).
+        Kasus batas : berkas tidak ada/tidak terbaca -> program berhenti
+                      dengan pesan. Berkas kosong -> menu tetap berjalan.
+                      Pilihan menu, kode, atau jumlah tidak valid -> pesan
+                      kesalahan lalu minta masukan ulang. Perubahan stok
+                      baru tersimpan jika memilih menu 3.
+    """
+    print("=" * 45)
+    print("   MERAH PUTIH MART - KASIR TOKO")
+    print("=" * 45)
+    nama_file = input("Nama file stok: ").strip()
+    stok = baca_stok(nama_file)
+    if stok is None:
+        print("Gagal membaca file stok. Program berhenti.")
+        return
+    if not stok:
+        print("Peringatan: tidak ada data stok yang valid di file ini.")
+
+    while True:
+        print("\n1.Stok 2.Transaksi 3.Simpan 4.Keluar")
+        p = input("Pilih: ").strip()
+        if p == "1":
+            tampilkan_stok(stok)
+        elif p == "2":
+            keranjang = []
+            print("Masukkan kode & jumlah ('selesai' untuk stop):")
+            while True:
+                kode = input("Kode: ").strip().upper()
+                if kode == "SELESAI":
+                    break
+                if kode not in stok:
+                    print("Kode tidak ada.")
+                    continue
+                try:
+                    jumlah = int(input("Jumlah: "))
+                except ValueError:
+                    print("Harus angka.")
+                    continue
+                if jumlah <= 0:
+                    print("Jumlah harus lebih dari 0.")
+                    continue
+                keranjang.append((kode, jumlah))
+            if keranjang:
+                cetak_struk(*proses_transaksi(stok, keranjang))
+        elif p == "3":
+            if simpan_stok(stok, nama_file):
+                print("Stok tersimpan.")
+        elif p == "4":
+            print("Selesai.")
+            break
+        else:
+            print("Tidak valid.")
+
+
+if __name__ == "__main__":
+    menu()
+
+
 
