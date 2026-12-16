@@ -1,60 +1,3 @@
-  """Menyimpan dictionary stok ke berkas teks berformat kode,nama,harga,stok.
-
-    Kontrak:
-        Parameter   : stok (dict) - struktur seperti hasil baca_stok;
-                      nama_file (str) - path berkas tujuan.
-        Return      : True jika berhasil menulis, False jika gagal.
-        Prasyarat   : setiap nilai stok memiliki kunci nama, harga, stok.
-        Kasus batas : stok kosong tetap menulis baris judul saja; koma pada
-                      nama diganti spasi; folder tujuan tidak ada -> False.
-    """
-    try:
-        with open(nama_file, 'w', encoding='utf-8') as f:
-            f.write("# kode,nama,harga,stok\n")
-            for k, v in stok.items():
-                nama = v['nama'].replace(',', ' ')
-                f.write(f"{k},{nama},{v['harga']},{v['stok']}\n")
-        return True
-    except OSError as e:
-        print(f"Error: {e}")
-        return False
-
-
-# Prompt: "Buat fungsi Python menampilkan tabel stok: Kode, Nama, Harga, Stok."
-def tampilkan_stok(stok: dict) -> None:
-    """Mencetak tabel stok dengan kolom Kode, Nama, Harga, Stok.
-
-    Kontrak:
-        Parameter   : stok (dict) - seperti hasil baca_stok.
-        Return      : None (hanya mencetak ke layar).
-        Prasyarat   : stok berupa dict.
-        Kasus batas : stok kosong -> mencetak "Stok kosong."
-    """
-    if not stok:
-        print("Stok kosong.")
-        return
-    print(f"\n{'Kode':<6}{'Nama':<18}{'Harga':<9}{'Stok'}")
-    print("-" * 40)
-    for k, v in stok.items():
-        print(f"{k:<6}{v['nama']:<18}{v['harga']:<9}{v['stok']}")
-
-
-# Prompt: "Buat fungsi Python hitung diskon: 10% jika total>=100000, 5% jika>=50000, else 0%. Return (diskon, persen)."
-def hitung_diskon(total: int) -> tuple[int, int]:
-    """Menghitung diskon berdasarkan total belanja.
-
-    Kontrak:
-        Parameter   : total (int) - total belanja sebelum diskon (rupiah).
-        Return      : (diskon, persen); diskon dibulatkan ke bawah.
-        Prasyarat   : total berupa bilangan bulat.
-        Kasus batas : total >= 100000 -> 10%; total >= 50000 -> 5%;
-                      selain itu 0% (termasuk total 0). Nilai pas 50000
-                      dan 100000 sudah masuk tingkat diskon.
-    """
-    persen = 10 if total >= 100000 else (5 if total >= 50000 else 0)
-    return int(total * persen / 100), persen
-
-
 # Prompt awal: "Buat fungsi Python proses transaksi: cek kode & stok, kurangi stok, hitung subtotal & diskon."
 # Prompt revisi: "Tambahkan pesan saat jumlah <= 0 dilewati, dan docstring dengan kontrak."
 def proses_transaksi(stok: dict, keranjang: list) -> tuple[list, int, int, int]:
@@ -90,99 +33,20 @@ def proses_transaksi(stok: dict, keranjang: list) -> tuple[list, int, int, int]:
     return struk, total, diskon, persen
 
 
-# Prompt: "Buat fungsi Python mencetak struk belanja dengan header MERAH PUTIH MART Jl. Padjajaran No. 23 Bandung, daftar item, total, diskon, grand total, dan ucapan terima kasih."
-def cetak_struk(struk: list, total: int, diskon: int, persen: int) -> None:
-    """Mencetak struk belanja.
+# Prompt: "Buat fungsi Python menampilkan tabel stok: Kode, Nama, Harga, Stok."
+def tampilkan_stok(stok: dict) -> None:
+    """Mencetak tabel stok dengan kolom Kode, Nama, Harga, Stok.
 
     Kontrak:
-        Parameter   : struk (list) - tuple (nama, jumlah, harga, subtotal);
-                      total, diskon, persen (int) - dari proses_transaksi.
+        Parameter   : stok (dict) - seperti hasil baca_stok.
         Return      : None (hanya mencetak ke layar).
-        Prasyarat   : nilai berasal dari proses_transaksi.
-        Kasus batas : struk kosong -> mencetak "Tidak ada item." tanpa
-                      total. Nama barang lebih dari 16 karakter membuat
-                      kolom tidak rata (tidak memengaruhi nilai).
+        Prasyarat   : stok berupa dict.
+        Kasus batas : stok kosong -> mencetak "Stok kosong."
     """
-    print("\n" + "=" * 44)
-    print("            MERAH PUTIH MART")
-    print("       Jl. Rinjani  No. 23 Malang")
-    print("=" * 44)
-    if not struk:
-        print("Tidak ada item.")
-        print("=" * 44)
-        return
-    for n, q, h, s in struk:
-        print(f"{n:<16} {q} x {h:<7} = {s}")
-    print("-" * 44)
-    print(f"{'Total':<28}{total}")
-    print(f"{'Diskon (' + str(persen) + '%)':<28}-{diskon}")
-    print(f"{'Grand Total':<28}{total - diskon}")
-    print("=" * 44)
-    print("     Terima kasih telah berbelanja!")
-    print("=" * 44)
-
-
-# Prompt awal: "Buat menu interaktif kasir: tampilkan stok, transaksi, simpan, keluar. Tangani input tidak valid."
-# Prompt revisi: "Perbaiki menu: berkas stok kosong tetap boleh dibuka (hanya gagal baca yang menghentikan program), tolak jumlah <= 0 saat input. Tambahkan docstring dan kontrak."
-def menu() -> None:
-    """Menjalankan menu interaktif kasir: stok, transaksi, simpan, keluar.
-
-    Kontrak:
-        Parameter   : tidak ada (membaca masukan dari keyboard).
-        Return      : None.
-        Prasyarat   : berkas stok dapat dibaca (format lihat baca_stok).
-        Kasus batas : berkas tidak ada/tidak terbaca -> program berhenti
-                      dengan pesan. Berkas kosong -> menu tetap berjalan.
-                      Pilihan menu, kode, atau jumlah tidak valid -> pesan
-                      kesalahan lalu minta masukan ulang. Perubahan stok
-                      baru tersimpan jika memilih menu 3.
-    """
-    print("=" * 45)
-    print("   MERAH PUTIH MART - KASIR TOKO")
-    print("=" * 45)
-    nama_file = input("Nama file stok: ").strip()
-    stok = baca_stok(nama_file)
-    if stok is None:
-        print("Gagal membaca file stok. Program berhenti.")
-        return
     if not stok:
-        print("Peringatan: tidak ada data stok yang valid di file ini.")
-
-    while True:
-        print("\n1.Stok 2.Transaksi 3.Simpan 4.Keluar")
-        p = input("Pilih: ").strip()
-        if p == "1":
-            tampilkan_stok(stok)
-        elif p == "2":
-            keranjang = []
-            print("Masukkan kode & jumlah ('selesai' untuk stop):")
-            while True:
-                kode = input("Kode: ").strip().upper()
-                if kode == "SELESAI":
-                    break
-                if kode not in stok:
-                    print("Kode tidak ada.")
-                    continue
-                try:
-                    jumlah = int(input("Jumlah: "))
-                except ValueError:
-                    print("Harus angka.")
-                    continue
-                if jumlah <= 0:
-                    print("Jumlah harus lebih dari 0.")
-                    continue
-                keranjang.append((kode, jumlah))
-            if keranjang:
-                cetak_struk(*proses_transaksi(stok, keranjang))
-        elif p == "3":
-            if simpan_stok(stok, nama_file):
-                print("Stok tersimpan.")
-        elif p == "4":
-            print("Selesai.")
-            break
-        else:
-            print("Tidak valid.")
-
-
-if __name__ == "__main__":
-    menu()
+        print("Stok kosong.")
+        return
+    print(f"\n{'Kode':<6}{'Nama':<18}{'Harga':<9}{'Stok'}")
+    print("-" * 40)
+    for k, v in stok.items():
+        print(f"{k:<6}{v['nama']:<18}{v['harga']:<9}{v['stok']}")
