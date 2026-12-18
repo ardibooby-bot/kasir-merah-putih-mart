@@ -1,0 +1,24 @@
+# kode,nama,harga,stok
+A01,Beras 5kg,65000,20
+A02,Minyak 1L,18000,30
+A03,Gula 1kg,15000,25
+A04,Teh Celup,8000,40
+A05,Kopi Sachet,12000,35
+A06,Susu UHT,17000,15
+A07,Mie Instan,3500,50
+A08,Sabun Mandi,9000,22
+A09,Shampo Sachet,1500,100
+A10,Pasta Gigi,14000,18
+A11,Garam 500g,4000,45
+A12,Kecap 220ml,9500,28
+A13,Saus Sambal,11000,20
+A14,Biskuit,8500,32
+A15,Roti Tawar,16000,12
+A16,Air Mineral 600ml,3500,60
+A17,Air Mineral 1.5L,5500,40
+A18,Deterjen 800g,22000,16
+A19,Pewangi 800ml,19000,14
+A20,Tisu 250s,13500,24
+A21,Sarden 155g,10500,30
+A22,Kornet 198g,25000,10
+A23,Telur 1kg,28000,18
